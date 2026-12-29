@@ -970,295 +970,25 @@ section.blk,footer{scroll-margin-top:96px}
 .ns-item a{word-break:break-all}
 </style>
 <style>
-/* にしのま デザイン刷新 2026-12-28
-   11サイト学習の型（ピルチップ／角丸カード／余白／CTA三点セット／画像大きく）を
-   白背景＋明朝＋朱1色で反映。既存index.htmlのhead閉じタグ直前に
-   style要素 を差し込むだけで全ページに効く（JS・データ無変更）。
-   戻すときは差し込んだstyle要素を消すだけ。 */
-:root{
-  --paper:#ffffff; --paper2:#ffffff; --ink:#1a1a1c; --ink2:#6b6f76; --line:#e7e7e4;
-  --shu:#E94A2B; --shu-soft:#FDEEE9; --gold:#E94A2B; --teal:#1a1a1c; --blue:#1a1a1c;
-  --yellow:#f3f3f0; --pink:#f3f3f0; --card:#ffffff; --chip:#f3f3f0;
-  --shadow:0 1px 2px rgba(20,20,25,.05),0 8px 24px rgba(20,20,25,.06);
-  --shadow-pop:0 2px 4px rgba(20,20,25,.06),0 16px 40px rgba(20,20,25,.10);
-  --grid-line:transparent; --grid-line-strong:transparent;
-  --mincho:"Hiragino Mincho ProN","YuMincho","Yu Mincho","Noto Serif JP",serif;
-}
-body{background:#fff;background-image:none;font-size:15px;line-height:1.8;letter-spacing:.01em}
-.wrap{max-width:1120px;padding:0 24px}
-a{color:var(--shu)}
-h1,h2,h3,.mincho{font-family:var(--mincho)}
-
-/* masthead: 枠・影・回転タイルを外し、文字そのものを大きく */
-.mast{border:none;border-radius:0;box-shadow:none;background:#fff;padding:56px 0 8px;margin-top:0}
-.mast::before{display:none}
-.brand-col{align-items:flex-start;text-align:left;gap:14px}
-.brand-graphic{gap:18px}
-.logo-symbol{filter:none}
-.logo-symbol svg{width:64px;height:64px}
-.kana-tiles{gap:0}
-.kana-tile{font-family:var(--mincho);font-weight:600;width:auto;height:auto;border:none!important;
-  background:none!important;color:var(--ink)!important;box-shadow:none!important;transform:none!important;
-  font-size:clamp(52px,9vw,88px);letter-spacing:.06em;border-radius:0}
-.logo-type{align-items:flex-start;gap:8px}
-.logo-latin{justify-content:flex-start}
-.logo-latin .lat{color:var(--ink2);font-weight:600;letter-spacing:.5em;font-size:13px}
-.logo-latin .west-chip{border:1px solid var(--line);color:var(--ink2);font-weight:600}
-.logo-bar{display:none}
-.catchcopy{background:none;border:none;box-shadow:none;transform:none;padding:0;text-align:left;
-  font-family:var(--mincho);font-weight:600;font-size:clamp(17px,2.6vw,23px);letter-spacing:.08em}
-.catchcopy .cc-accent{color:var(--shu)}
-.concept{color:var(--ink2);font-size:14px;max-width:42em}
-.concept b{background:none;color:var(--ink)}
-.mast-meta{background:#fafaf8;border:1px solid var(--line);box-shadow:none;border-radius:16px}
-
-/* autolog: 黒帯→静かな一行帯 */
-.autolog{background:#fafaf8;color:var(--ink2);border:1px solid var(--line);border-radius:16px;box-shadow:none}
-.autolog::after{display:none}
-.autolog h2{color:var(--shu)}
-.autolog time,.autolog .n{color:var(--ink)}
-
-/* hero: 色面を外し、白＋大きな明朝＋ピルCTA */
-.hero{border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);margin-top:40px}
-.hero-art{background:#fff;color:var(--ink);border-right:1px solid var(--line);background-image:none;padding:36px}
-.hero-art .ha-cat{border:1px solid var(--shu);color:var(--shu);background:#fff}
-.hero-art .ha-big{font-family:var(--mincho);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.45;letter-spacing:.04em}
-.hero-art .ha-sub{color:var(--ink2);font-weight:500}
-.hero-body{background-image:none;padding:36px}
-.hero-body h2{font-family:var(--mincho);font-weight:600;letter-spacing:.02em;line-height:1.5}
-.hero-body .go{background:var(--shu);padding:12px 26px;font-weight:700;transition:transform .18s ease}
-.hero:hover .go{transform:translateX(3px)}
-
-/* filters: ピルチップの横並び、すりガラス風 */
-.filters{border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
-  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:10px 14px}
-.chip{border:1px solid var(--line);background:#fff;font-weight:600;padding:6px 16px;min-height:34px}
-.chip:hover{background:var(--shu-soft);border-color:var(--shu-soft)}
-.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
-.filter-toggle{background:var(--ink);border:none}
-.chip:focus-visible,.card:focus-visible,.cal-btn:focus-visible,.cal-day:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-
-/* cards: 角丸20・柔らかい影・画像大きく・絵は切らない(contain) */
-.grid{gap:28px;margin-top:28px}
-.card{border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
-  transition:transform .2s ease,box-shadow .2s ease}
-.card:hover,.card:nth-child(3n+2):hover,.card:nth-child(3n):hover{
-  transform:translateY(-3px);box-shadow:var(--shadow-pop)}
-.card.featured{box-shadow:var(--shadow);border-color:#f2c9bc}
-.card.featured:hover{box-shadow:var(--shadow-pop)}
-.card .ph{border-bottom:none;background-image:none;padding:18px 22px 0}
-.card .ph .ph-cat{font-size:12px;letter-spacing:.14em;color:var(--ink2);font-weight:700}
-.card .fig{border-bottom:none;background:#f7f7f4;margin:14px 14px 0;border-radius:14px;overflow:hidden}
-.card .fig img{aspect-ratio:4/3;object-fit:contain}
-.card .fig .credit{border:none;background:rgba(255,255,255,.92);font-weight:600;color:var(--ink2)}
-.card-body{padding:18px 22px 22px;gap:10px}
-.card h3{font-family:var(--mincho);font-weight:600;font-size:19px;line-height:1.55;letter-spacing:.02em}
-.card.small h3{font-size:17.5px}
-.card .meta{font-size:13px}
-.card .foot{border-top:1px solid var(--line)}
-.grid-label{background:#fff;color:var(--ink);border:none;box-shadow:none;padding:8px 2px 0;
-  font-family:var(--mincho);font-size:20px;font-weight:600;letter-spacing:.06em}
-.grid-label .gl-chip{background:var(--shu-soft);color:var(--shu)}
-.grid-label small{color:var(--ink2)}
-
-/* badges: 多色→輪郭ピル、状態だけ朱 */
-.badge{font-weight:600;padding:4px 12px}
-.badge.scale-big,.badge.scale-small,.badge.scale-film,.badge.scale-cinema,.badge.scale-special,
-.badge.scale-lecture,.badge.scale-workshop,.badge.scale-zine,.badge.scale-hotel,.badge.scale-arch{
-  background:#fff;color:var(--ink);border:1px solid var(--line)}
-.badge.area{border:1px solid var(--line);font-weight:600}
-.badge.status{color:var(--shu);font-weight:700}
-.badge.prt{background:var(--ink);color:#fff;border:none}
-
-/* blocks / calendar / list */
-.blk{border:none;box-shadow:none;border-radius:0;padding:8px 0 0;margin-top:64px;background:#fff}
-.blk::before{display:none}
-.blk-head{border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:24px}
-.blk-head::before{display:none}
-.blk-head h2{font-family:var(--mincho);font-weight:600;font-size:clamp(24px,3.4vw,32px);letter-spacing:.08em}
-.cal-title{font-family:var(--mincho);font-weight:600;letter-spacing:.06em}
-.cal-btn{border:1px solid var(--line);box-shadow:none;font-weight:600}
-.cal-btn:hover{background:var(--shu-soft)}
-.cal-btn.cal-today-btn{background:var(--ink)}
-.cal-day{border:1px solid var(--line);border-radius:12px}
-.cal-day:hover{background:#fafaf8}
-.cal-day.sat .dnum{color:var(--ink2)}
-.cal-day .today-tag{background:var(--shu)}
-.cal-day.is-today{box-shadow:inset 0 0 0 1.5px var(--shu)}
-.cal-day.selected{background:var(--ink)}
-.ns-item{border-top:1px solid var(--line);padding:22px 0 10px}
-.ns-item h3{font-family:var(--mincho);font-weight:600;font-size:18px;letter-spacing:.02em}
-.ending,.sharebox{background:#fafaf8;border:1px solid var(--line);border-radius:20px;box-shadow:none}
-.share-btn{border:none;box-shadow:none;font-weight:600}
-.share-btn.copy{border:1px solid var(--line)}
-.share-btn.native{background:var(--ink);color:#fff}
-.pr-banner{border:none;padding:4px 2px}
-
-/* footer */
-footer{border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:none;
-  padding:32px 0 48px;margin-top:72px;background:#fff}
-footer .areas{background:none;border:1px solid var(--line);font-weight:600}
-
-/* CTA三点セット（掲載相談など。HTMLは同フォルダのスニペット） */
-.cta3{text-align:center;padding:72px 24px;margin-top:72px;background:#fafaf8;border-radius:28px}
-.cta3 .cta3-head{font-family:var(--mincho);font-weight:600;font-size:clamp(24px,4vw,36px);
-  line-height:1.6;letter-spacing:.06em;margin:0 0 26px}
-.cta3 .cta3-btn{display:inline-block;background:var(--shu);color:#fff;text-decoration:none;
-  font-weight:700;font-size:15px;padding:15px 40px;border-radius:999px;transition:transform .18s ease}
-.cta3 .cta3-btn:hover{transform:translateY(-2px)}
-.cta3 .cta3-note{margin:16px 0 0;font-size:12.5px;color:var(--ink2)}
-
-@media (max-width:760px){
-  .wrap{padding:0 18px}
-  .mast{padding-top:36px}
-  .logo-symbol svg{width:48px;height:48px}
-  .hero-art,.hero-body{padding:26px}
-  .filters{border-radius:20px}
-  .blk{margin-top:48px}
-}
-@media (prefers-reduced-motion:reduce){
-  .card,.hero-body .go,.cta3 .cta3-btn{transition:none}
-  .card:hover{transform:none}
-}
-</style>
-<style>
-/* にしのま UI v2 — 視線誘導と行動心理学 2026-12-28
-   nishinoma_redesign_2026-12-28.css の上に重ねる差分。
-   既存index.htmlのhead閉じタグ直前に、刷新CSSの後ろへ style要素 で差し込む。
-   消せば刷新案の状態に戻る。JS・データ無変更。
-   原則: 1画面に朱の塗りは1つ / 一覧はF型 / 選択肢は5つまで / タップ44px以上 */
-
-:root{ --ink2:#5a5e66; } /* 補助文コントラスト 4.5:1以上へ */
-
-/* --- フィルタ: stickyで「今どこを見ているか」を失わせない --- */
-.filters{position:sticky;top:14px;z-index:30}
-.chip{min-height:44px;padding:10px 18px} /* フィッツ: タップ44px */
-.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-/* 選択肢の絞り込み: 6件目以降は折りたたみ（.filters-more を付けた分だけ表示） */
-.filters .chip:nth-of-type(n+7){display:none}
-.filters.filters-more .chip{display:inline-flex}
-
-/* --- カード: F型の視線順（画像→状態→タイトル→会場会期→矢印） --- */
-.card{position:relative}
-.card .fig{position:relative}
-/* 状態ピルは画像左上 = F型の起点。最初に判断できる位置 */
-.card .badge.status{position:absolute;top:26px;left:26px;z-index:2;
-  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
-/* 終了7日以内だけ朱塗り（損失回避は実在する期限だけ。日数は .days-left に入れる） */
-.card .badge.status.ending-soon{background:var(--shu);border-color:var(--shu);color:#fff}
-.card .badge.status .days-left{font-weight:800}
-/* 先頭1件だけ大きく（シリアルポジション。今週の推し） */
-.grid .card:first-child{grid-column:span 2}
-.grid .card:first-child h3{font-size:24px}
-@media (max-width:760px){ .grid .card:first-child{grid-column:span 1} }
-
-/* 保存ボタン: 来訪の前の小さな一歩（コミットメント） */
-.card .save-btn{position:absolute;top:22px;right:22px;z-index:2;
-  width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
-  background:rgba(255,255,255,.94);color:var(--ink);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;font-size:17px}
-.card .save-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.card .save-btn:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-
-/* カード右下の矢印: 視線の着地点を固定 */
-.card .foot .go-arrow{margin-left:auto;color:var(--ink2);transition:transform .18s ease}
-.card:hover .foot .go-arrow{transform:translateX(3px);color:var(--shu)}
-
-/* --- 主CTAは1つだけ朱塗り。副次アクションは輪郭に落とす --- */
-.cta3 .cta3-btn{min-height:52px;display:inline-flex;align-items:center}
-.btn-secondary{display:inline-flex;align-items:center;min-height:44px;
-  border:1px solid var(--line);border-radius:999px;padding:10px 22px;
-  color:var(--ink);background:#fff;text-decoration:none;font-weight:600}
-.btn-secondary:hover{border-color:var(--ink)}
-
-/* 社会的証明は実数だけ小さく（掲載件数・会期中件数） */
-.mast-stats{color:var(--ink2);font-size:13px;letter-spacing:.04em}
-.mast-stats b{color:var(--ink);font-weight:700}
-
-@media (prefers-reduced-motion:reduce){
-  .card .foot .go-arrow{transition:none}
-}
-</style>
-<style>
-/* 反映時の接着（2026-12-28）: 旧デザインの格子・多色・太枠・ハードシャドウを
-   上記2CSSが拾いきれない箇所でも残さない。データ・JS・機能は無変更。 */
-/* フィルタ: 折りたたみ用トグルが無いため全チップを表示し続ける（機能維持） */
-.filters .chip:nth-of-type(n+7){display:inline-block}
-.filters:not(.collapsed){border-radius:24px}
-.search-row .sicon{background:none;border:none;color:var(--ink2);padding:4px 2px}
-#searchInput{border:1px solid var(--line);min-height:44px}
-#searchInput:focus-visible{outline:2px solid var(--shu);outline-offset:1px}
-.search-clear{border:1px solid var(--line);min-height:44px;padding:6px 16px}
-.filter-toggle{min-height:44px;padding:6px 16px}
-.count b{color:var(--ink)}
-.cal-btn{min-height:44px}
-.cal-day.selected{box-shadow:none}
-.cal-day .dot{background:var(--ink)}
-.cal-day.selected .dot{background:#fff}
-.cal-legend .dot{background:var(--ink)}
-section.blk{padding:8px 0 0;margin-top:64px;border:none;box-shadow:none;border-radius:0;background:#fff}
-section.blk::before{display:none}
-#calendar{padding:8px 0 0;margin-top:36px;border:none;box-shadow:none;border-radius:0;background:#fff}
-/* カード: 画像ありは状態ピルを画像左上へ（種別ヘッダはバッジと重複するので隠す）、
-   画像なしは状態をバッジ列の中に戻す。figのインラインmarginも上書き */
-.card .ph{background:transparent}
-.card:has(.fig) .ph{display:none}
-.card:not(:has(.fig)) .badge.status{position:static}
-.card .fig{margin:14px 14px 0!important}
-.badge.prt{background:#fff;color:var(--ink2);border:1px solid var(--line)}
-.date-bar{background:#fafaf8;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-.date-bar-clear{border:none;min-height:44px}
-.empty{border:1px solid var(--line);border-radius:20px}
-.empty .reset-btn{border:none;min-height:44px}
-.ending{padding:18px}
-.ending li{border:1px solid var(--line);border-radius:16px;box-shadow:none;background:#fff}
-.ending li:hover{background:#fafaf8;transform:none;box-shadow:none}
-.ending .d,.ending .d.ongoing{background:var(--ink)}
-.ad-card{border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}
-.ad-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-pop)}
-.ad-card .pr-tag{border:1px solid var(--line);background:#f3f3f0!important;color:var(--ink2)}
-.ad-card .go2{color:var(--ink)}
-.ig-head{background:#fafaf8;border:1px solid var(--line);border-radius:20px;box-shadow:none;padding:20px}
-.ig-ava{background:var(--ink);border:none;box-shadow:none;font-family:var(--mincho);font-weight:600}
-.step{border:1px solid var(--line);border-radius:20px;box-shadow:none;background:#fff;background-image:none}
-.step .no,.step:nth-child(2) .no,.step:nth-child(3) .no,.step:nth-child(4) .no{background:var(--ink);color:#fff}
-.money .m,.money .m:nth-child(1),.money .m:nth-child(2),.money .m:nth-child(3){background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:none}
-.foot-links a{border:1px solid var(--line);box-shadow:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.noscript-list{border:none;box-shadow:none;padding:8px 0}
-.ns-item{border-top:1px solid var(--line)}
-/* 記事オーバーレイ */
-.overlay{background:#fff;background-image:none}
-.ov-wrap{border:none;box-shadow:none;margin:0 auto;padding:0 24px 56px}
-.ov-bar{border-bottom:1px solid var(--line)}
-.back-btn{min-height:44px}
-.ov-bar .ob{font-family:var(--mincho);font-weight:600}
-.ov-bar .ob::before{border:none;box-shadow:none}
-.overlay h1{font-family:var(--mincho);font-weight:600;letter-spacing:.02em;line-height:1.5}
-.ov-note,.archbox,.ov-lead,.points{background:#fafaf8;border:1px solid var(--line);border-radius:16px;box-shadow:none}
-.ov-lead{font-family:var(--mincho);font-weight:600}
-.prbox{border:1px solid var(--line);border-radius:16px;background:#fff}
-.info-t,.legal table{border:1px solid var(--line);border-radius:16px}
-.info-t th,.legal th{background:#fafaf8;font-weight:700}
-.iglink{border:1px solid var(--line);border-radius:16px;box-shadow:none}
-.iglink .ig-go{color:var(--ink)}
-.sharebox h3::before{border:none;box-shadow:none}
-.share-btn,.share-btn.x,.share-btn.threads,.share-btn.fb,.share-btn.line{background:var(--ink);color:#fff;min-height:44px}
-.share-btn.copy,.share-btn.native{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.share-btn:active{transform:none;box-shadow:none}
-.ov-fig{border:none;border-radius:16px;box-shadow:none;background:#f7f7f4}
-.ov-fig img{object-fit:contain}
-@media (max-width:760px){
-  .mast{padding-left:0;padding-right:0}
-  .hero-art{border-right:none;border-bottom:1px solid var(--line)}
-  section.blk{margin-top:48px}
-}
-@media (max-width:620px){
-  .mast{box-shadow:none}
-  section.blk{box-shadow:none}
-  .hero{box-shadow:var(--shadow)}
-  .filters{box-shadow:var(--shadow)}
-  .ov-wrap{margin:0;padding:0 18px 48px}
-}
+/* カレンダー●ジャンル別色分け 2026-12-29（前のデザインの色に合わせる） */
+.cal-day .dot.g-big{background:#17171c}
+.cal-day .dot.g-small{background:var(--shu)}
+.cal-day .dot.g-film,.cal-day .dot.g-cinema{background:var(--yellow);box-shadow:inset 0 0 0 1px rgba(23,23,28,.35)}
+.cal-day .dot.g-special{background:var(--blue)}
+.cal-day .dot.g-lecture{background:var(--gold)}
+.cal-day .dot.g-workshop{background:var(--pink)}
+.cal-day .dot.g-zine{background:#C22E14}
+.cal-day .dot.g-arch,.cal-day .dot.g-hotel{background:var(--teal)}
+.cal-day.selected .dot{box-shadow:0 0 0 1.5px #fff}
+.cal-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.cal-legend .dot.g-big{background:#17171c}
+.cal-legend .dot.g-small{background:var(--shu)}
+.cal-legend .dot.g-film{background:var(--yellow);box-shadow:inset 0 0 0 1px rgba(23,23,28,.35)}
+.cal-legend .dot.g-special{background:var(--blue)}
+.cal-legend .dot.g-lecture{background:var(--gold)}
+.cal-legend .dot.g-workshop{background:var(--pink)}
+.cal-legend .dot.g-zine{background:#C22E14}
+.cal-legend .dot.g-arch{background:var(--teal)}
 </style>
 </head>
 <body>
@@ -1295,7 +1025,7 @@ section.blk::before{display:none}
 </div>
 <div class="cal-week" aria-hidden="true"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span></div>
 <div class="cal-grid" id="calGrid" role="group" aria-label="月間カレンダー"></div>
-<p class="cal-legend"><span><span class="dot"></span>丸印と件数＝その日に開催中のイベントの数です</span><span>各記事の会期をもとに自動で表示しています。休館日・休演日は各記事や公式サイトでご確認ください。日付が未定の記事はカレンダーに表示されません。</span></p>
+<p class="cal-legend"><span><span class="dot g-big"></span>大規模展示</span><span><span class="dot g-small"></span>小規模イベント</span><span><span class="dot g-film"></span>映画</span><span><span class="dot g-special"></span>特集上映</span><span><span class="dot g-lecture"></span>講座</span><span><span class="dot g-workshop"></span>ワークショップ</span><span><span class="dot g-zine"></span>zine即売会</span><span><span class="dot g-arch"></span>建築・ホテル</span><span>丸印の色＝ジャンル、件数＝その日に開催中のイベントの数です。各記事の会期をもとに自動で表示しています。休館日・休演日は各記事や公式サイトでご確認ください。日付が未定の記事はカレンダーに表示されません。</span></p>
 </section>
 
 <div class="date-bar" id="dateBar" role="status">
@@ -2342,7 +2072,11 @@ if(!hit) return false;
 }
 return publishable(a) && (state.type==="all" || a.scale===state.type || (state.type==="film" && a.scale==="cinema")) && (state.area==="all" || a.area===state.area) && matchQuery(a, state.q);
 });
+var todayKey = calKey(new Date().getFullYear(), new Date().getMonth()+1, new Date().getDate());
+function isEnded(a){ return a.status==="終了" || (a.endSort && calNormEnd(a.endSort) && calNormEnd(a.endSort) < todayKey && a.status!=="開業予定"); }
 list = list.slice().sort(function(x,y){
+var ex = isEnded(x)? 1 : 0, ey = isEnded(y)? 1 : 0;
+if(ex!==ey) return ex-ey;
 var fx = x.img? 0 : (isPrt(x)? 1 : 2), fy = y.img? 0 : (isPrt(y)? 1 : 2);
 return fx!==fy? fx-fy : x.num-y.num;
 });
@@ -2351,7 +2085,7 @@ newest-first (the same order as the JSON-LD ItemList and the noscript list),
 so its first three entries are the latest batch. Pull any of them present in
 the filtered list to the front in that order, ahead of the image grouping in
 the sort above, leaving every other article's relative order untouched. */
-var lead = ARTICLES.slice(0, 3).filter(function(a){ return list.indexOf(a) !== -1; });
+var lead = ARTICLES.slice(0, 3).filter(function(a){ return list.indexOf(a) !== -1 && !isEnded(a); });
 list = lead.concat(list.filter(function(a){ return lead.indexOf(a) === -1; }));
 grid.innerHTML = withAds(list.map(function(a){
 return '<article class="card'+(a.img? " featured":"")+'" data-id="'+a.id+'" tabindex="0" role="button" aria-label="'+a.title.replace(/"/g,'')+'">'+
@@ -2708,7 +2442,14 @@ var evts = calByDate[key] || [];
 var cls = "cal-day" + (dow === 0 ? " sun" : dow === 6 ? " sat" : "") + (key === calTodayKey ? " is-today" : "") + (key === state.date ? " selected" : "");
 if(evts.length){
 var dots = '<span class="dots">';
-for(var di = 0; di < Math.min(3, evts.length); di++) dots += '<span class="dot"></span>';
+var seenG = {}, shownG = 0;
+for(var di = 0; di < evts.length && shownG < 4; di++){
+var g = evts[di].scale || "small";
+if(g === "cinema") g = "film";
+if(seenG[g]) continue;
+seenG[g] = true; shownG++;
+dots += '<span class="dot g-'+g+'"></span>';
+}
 dots += '<span class="cnt">'+evts.length+'件</span></span>';
 html += '<button type="button" class="'+cls+'" data-key="'+key+'" aria-pressed="'+(key === state.date ? "true" : "false")+'" aria-label="'+(calState.m+1)+'月'+d+'日（'+calWdays[dow]+'）、イベント'+evts.length+'件"><span class="dnum">'+d+'</span>'+(key === calTodayKey ? '<span class="today-tag">今日</span>' : '')+dots+'</button>';
 }else{
